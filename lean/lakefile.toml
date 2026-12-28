@@ -1,0 +1,12 @@
+name = "StellarReconstruction"
+version = "0.1.0"
+defaultTargets = ["StellarReconstruction"]
+leanOptions = { warningAsError = true }
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+[[lean_lib]]
+name = "StellarReconstruction"

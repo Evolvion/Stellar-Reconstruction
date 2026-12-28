@@ -1,0 +1,71 @@
+@@HEADER@@
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="bubble" viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2H9l-5 4v-4q-1 0-1-2V6q0-2 2-2Z"/><path d="M8 9h8M8 13h5"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M6 3h14v18H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm-3 15a3 3 0 0 1 3-3h14M8 7h8M8 11h5"/></symbol>
+</svg>
+<div class="tools">
+  <div class="rail">
+    <select aria-label="Jump to section" id="jump"><option value="abstract">Abstract</option>@@MENU@@<option value="references">References</option></select>
+    <div class="hint">Select a passage or an equation to review it.</div>
+    <button id="all" type="button" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18"><use href="#book"/></svg> My notes <span id="count">0</span></button>
+    <button class="export" type="button" disabled>Export</button>
+  </div>
+  <div id="progress"></div>
+</div>
+<main id="content" class="layout" tabindex="-1">
+  <nav class="contents" aria-label="Contents"><h2 class="small">In this paper</h2>@@TOC@@</nav>
+  <article aria-labelledby="paper-title">
+    <div class="heading">
+      <div class="small">@@DATE@@</div>
+      <h1 id="paper-title">@@TITLE@@</h1>
+      <div class="byline"><strong>@@NAME@@</strong><a href="mailto:@@EMAIL@@">@@EMAIL@@</a></div>
+      <p class="mobile-hint">Select a passage for an explanation, a link to the proof or a private note.</p>
+    </div>
+    <noscript>All text, references and equations are available here. Enable JavaScript for inline explanations and private notes.</noscript>
+    @@BODY@@
+    <footer><a href="#content">Back to the beginning ↑</a><a href="paper/Paper-5.tex">LaTeX source</a><a href="lean.html">Lean proof explorer</a></footer>
+  </article>
+  <aside class="inspector" id="inspector" aria-label="Passage review">
+    <div id="intro">
+      <div class="small">Reading guide</div>
+      <h2>What can one star tell us?</h2>
+      <p>The data determine a string density. A linear differential equation then recovers the geometry. The large-degree limit independently locates the surface.</p>
+      <a href="#thm-main">Start with Theorem 1 →</a>
+      <a href="#eq-duhamel">Inspect the reconstruction →</a>
+      <a href="lean.html#SingleStar">Read the Lean statement →</a>
+      <hr>
+      <p>Choose any of the @@COUNT@@ numbered equations for an explanation. Your notes stay in this browser.</p>
+    </div>
+    <div id="panel" hidden>
+      <div class="steps"><button type="button" id="prev" aria-label="Previous passage">←</button><button type="button" id="next" aria-label="Next passage">→</button><button type="button" id="close" aria-label="Close passage review">×</button></div>
+      <a id="location" class="small" href="#abstract"></a><h2 id="about"></h2>
+      <p id="explain"></p>
+      <div id="related"></div>
+      <hr>
+      <label for="note">Private note</label>
+      <textarea id="note" rows="4" placeholder="What would you like to check?"></textarea>
+      <small id="status">Saved on this device when browser storage is available.</small>
+      <button id="compose" type="button" class="primary" aria-haspopup="dialog">Email a comment</button>
+      <button id="copy" type="button">Copy passage link</button>
+    </div>
+  </aside>
+</main>
+<dialog id="notebook" aria-labelledby="book-title">
+  <div class="steps"><h2 id="book-title">My notes</h2><button class="dismiss" type="button" aria-label="Close notes">×</button></div>
+  <p id="storage">Notes are private to this browser. Export a copy before moving the folder or clearing site data.</p>
+  <div id="entries"></div>
+  <button class="primary export" type="button" disabled>Export Markdown</button>
+</dialog>
+<dialog id="composer" aria-labelledby="email-title">
+  <div class="steps"><h2 id="email-title">Email a comment</h2><button type="button" class="dismiss" aria-label="Close email draft">×</button></div>
+  <p>To @@NAME@@ &lt;<span id="recipient">@@EMAIL@@</span>&gt;</p>
+  <p class="context" id="email-context"></p>
+  <div class="steps"><label for="message">Your message</label><button class="insert" type="button" id="insert">Insert private note</button></div>
+  <textarea id="message" rows="6"></textarea>
+  <p id="privacy">The link opens your email app with the passage reference. Review the draft there and press Send. Private notes are included only if you insert them.</p>
+  <div class="steps"><button type="button" id="copy-draft">Copy email</button><a class="primary" id="send" aria-disabled="true">Open email app</a></div>
+  <small id="draft-status" role="status"></small>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script id="explanations" type="application/json">@@MAP@@</script>
+</body></html>

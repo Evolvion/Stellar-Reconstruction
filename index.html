@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="author" content="Jan Vorel">
+  <meta name="description" content="Reconstruct a uniform relativistic star, test the Love number radius law, and follow the single-star uniqueness proof in Lean.">
+  <meta name="referrer" content="no-referrer">
+  <title>Reconstructing a star · Jan Vorel</title>
+  <link rel="stylesheet" href="guide/main.css">
+  <script defer src="guide/main.js"></script>
+</head>
+<body class="tg-home">
+<a class="tg-skip" href="#content">Skip to content</a>
+<header class="tg-mast">
+  <div class="tg-bar">
+    <a class="tg-brand" href="index.html">
+      <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="18" cy="18" r="15"/><ellipse cx="18" cy="18" rx="8" ry="15" transform="rotate(45 18 18)"/>
+        <path d="M7.4 28.6 28.6 7.4"/><circle cx="23.3" cy="12.7" r="3" fill="#b14b23" stroke="none"/>
+      </svg>
+      Stellar reconstruction
+    </a>
+    <nav aria-label="Paper guide">
+      <a href="index.html#simulator">Simulator</a>
+      <a href="index.html#radius-law">Radius</a>
+      <a href="index.html#proof">Proof guide</a>
+      <a href="letter.html">Read paper</a>
+      <a href="lean.html">Lean</a>
+    </nav>
+    <a class="tg-pdf" href="Stellar-Reconstruction.pdf">Paper PDF</a>
+  </div>
+</header>
+<main id="content" class="tg-wrap" tabindex="-1">
+  <section class="intro" aria-labelledby="headline">
+    <div><p class="kicker">Jan Vorel <span>27 December 2026</span></p>
+      <h1 id="headline">Can tides reveal <em>a star’s interior?</em></h1>
+    </div>
+    <div class="lead">
+      <p>Yes, in principle. For a spherical fluid star of known mass, the exact responses at all even multipoles fix the radius and the matter inside it. A finite set of measurements leaves the question open.</p>
+      <p><a href="letter.html#thm-main">Read Theorem 1</a> <span>·</span> <a href="lean.html#SingleStar">Inspect the Lean proof</a></p>
+    </div>
+  </section>
+  <noscript><p>Enable JavaScript for the simulator. The <a href="letter.html">annotated paper</a>, <a href="lean.html">proof library</a> and <a href="#proof">proof guide</a> are readable offline.</p></noscript>
+  <section id="simulator" aria-labelledby="model-title">
+    <div class="lab">
+      <div class="sky">
+        <div class="row skybar">
+          <h2 id="model-title">Inside a uniform star</h2>
+          <div class="modes" role="group" aria-label="Profile to plot">
+            <button type="button" data-field="p" aria-pressed="true">Pressure</button>
+            <button type="button" data-field="m" aria-pressed="false">Mass</button>
+            <button type="button" data-field="N" aria-pressed="false">Lapse</button>
+          </div>
+        </div>
+        <div class="scene">
+          <canvas width="800" height="800" id="star" role="img" aria-label="A uniform-density star colored by pressure. The highlighted ring follows the selected shell."></canvas>
+          <svg id="profile" viewBox="-16 0 320 280" role="img" aria-labelledby="curve-title curve-desc">
+            <title id="curve-title">Reconstructed profile</title>
+            <desc id="curve-desc">A point on the curve marks the selected radius from the center to the surface.</desc>
+            <defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f8be80" stop-opacity=".35"/><stop offset="1" stop-color="#f8be80" stop-opacity="0"/></linearGradient></defs>
+            <g id="plot"></g>
+          </svg>
+        </div>
+        <div class="legend"><span>Higher pressure</span><i></i><span>Lower pressure</span></div>
+        <div class="shell">
+          <div class="row"><label for="shell">Selected shell <i>r/R</i></label><output id="shell-out" for="shell">0.650</output></div>
+          <input id="shell" type="range" min="5" max="100" step="1" value="65" aria-describedby="select-help">
+          <div class="row ends" id="select-help"><span>Near center</span><span>Surface</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="row"><p class="eyebrow">Linear reconstruction</p><button class="reset" id="reset" type="button">Reset</button></div>
+        <div class="row"><label for="size">Stellar radius <i>R/M</i></label><output for="size" id="size-out">4.00</output></div>
+        <input type="range" id="size" min="2.5" max="8" value="4" step=".05">
+        <div class="row ends"><span>2.5 · Compact</span><span>8 · Diffuse</span></div>
+        <dl id="values">
+          <div><dt>Enclosed mass <i>m/M</i></dt><dd id="mass">—</dd></div>
+          <div><dt>Pressure <i>p/ε</i></dt><dd id="pressure">—</dd></div>
+          <div><dt>Clock rate <i>N</i></dt><dd id="lapse">—</dd></div>
+          <div><dt>Inward depth <i>t</i></dt><dd id="depth">—</dd></div>
+        </dl>
+        <div class="check">
+          <strong id="formula">Pressure check</strong>
+          <p id="compare" aria-live="polite"></p>
+          <p id="error"></p>
+        </div>
+      </div>
+    </div>
+    <details class="method">
+      <summary>How the simulator reconstructs the star</summary>
+      <div class="pair">
+        <p>Here the density ε is uniform, the cosmological constant is zero and the mass is one. The surface sets the starting depth. The solver takes the known forcing <i>b(t)</i> from the uniform sphere and integrates <a href="letter.html#eq-duhamel">the linear equation</a> and the radius equation inward using fourth-order Runge–Kutta. It then reads off the fields using <a href="letter.html#eq-recover">Eqs. (27)–(28)</a>. The reported error is the absolute difference from the exact profile at the chosen shell.</p>
+        <p>This example begins after the string has been identified. Inferring it requires a separate <a href="letter.html#lem-discrete">inverse argument</a> and infinitely many exact measurements. Increasing the radius at fixed mass makes a different uniform star. Color represents pressure relative to the central pressure. The display stops at 5% of the radius to avoid cancellation near the center.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="block" id="radius-law" aria-labelledby="radius-title">
+    <div class="pair">
+      <div><p class="eyebrow">Large multipoles · Section VIII</p><h2 id="radius-title">Reading the radius <em>from the tides</em></h2>
+        <p>Higher degrees probe the outer layers more strongly. In the asymptotically flat case, <i>b</i><sub>R</sub> is the <a href="letter.html#eq-flatradius">limit of log <i>K</i><sub>ℓ</sub><sup>el</sup> / (2ℓ)</a>. Inverting this limit gives the radius.</p>
+        <div class="equation">R / M = 1 + cosh(<i>b</i><sub>R</sub> + log 2)</div>
+        <p class="muted">Try the finite-degree rates in <a href="letter.html#tab-check">Table I</a>. They come from a separate uniform star with <i>R = 4M</i>. Each estimate uses only one row.</p>
+      </div>
+      <div class="observations">
+        <div class="row"><h3>Choose a multipole <i>ℓ</i></h3><span>R / M = 4</span></div>
+        <div id="degrees" role="group" aria-label="Degree for the radius estimate">
+          <button type="button" data-l="35" aria-pressed="true">35</button><button type="button" data-l="70" aria-pressed="false">70</button><button type="button" data-l="140" aria-pressed="false">140</button><button type="button" data-l="240" aria-pressed="false">240</button><button type="button" data-l="limit" aria-pressed="false">Limit</button>
+        </div>
+        <div id="inference" aria-live="polite">
+          <div class="row"><span id="rate-label">Log rate</span><strong id="rate"></strong></div>
+          <div class="estimate"><strong id="inferred"></strong> <span id="bias"></span></div>
+          <svg viewBox="0 0 390 71" role="img" aria-label="Inferred radius compared to the exact radius of four mass units" id="gauge"></svg>
+          <p id="prefactor"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="proof" aria-labelledby="proof-title">
+    <p class="eyebrow">Proof guide · Theorem 1</p>
+    <h2 id="proof-title">From a distant measurement <em>to the center</em></h2>
+    <p>Follow the argument in the paper or jump directly to the corresponding Lean source.</p>
+    <div id="steps">
+      <details open><summary><span>01</span> Move the data to a common sphere</summary>
+        <p>Compare two candidate stars outside both surfaces. A continuous amplitude and flux cross every density jump. In the common exterior, equal measured Love ratios or AdS slopes fix the same logarithmic slope on the sphere.</p>
+        <p><a href="letter.html#eq-continuity">Interface law</a> · <a href="lean.html#FlatData">Flat transfer</a> · <a href="lean.html#AdSData">AdS transfer</a></p></details>
+      <details><summary><span>02</span> Fill in the missing frequencies</summary>
+        <p>The slope is a sample of the response of a vibrating string with positive weight. A divergent sum of reciprocal degrees gives enough samples to fix that response at every positive spectral parameter. The even degrees pass this test, even after any finite initial segment is removed.</p>
+        <p><a href="letter.html#eq-muntz">Sampling condition</a> · <a href="lean.html#Uniqueness">Response proof</a></p></details>
+      <details><summary><span>03</span> Identify the string</summary>
+        <p>The paper uses the classical inverse string theorem. Lean gives a second argument for bounded stellar matter. At equal optical depth a complex determinant must be constant. Its derivative at zero compares the two string coordinates, so the coordinates agree. Differentiating the depth then gives the same density.</p>
+        <p><a href="letter.html#lem-discrete">Discrete determination</a> · <a href="lean.html#TransferEnergy">Energy estimate</a> · <a href="lean.html#InverseContinuum">Inverse proof</a></p></details>
+      <details><summary><span>04</span> Solve one linear equation</summary>
+        <p>Write <i>B = 1/(rN)</i>. The identified string supplies the forcing in <i>B″ − B = 2b</i>. Vacuum fixes the initial values. Integration gives the radius and clock rate, followed by mass and pressure. The mass derivative fixes the density almost everywhere, including its limiting values on either side of each jump.</p>
+        <p><a href="letter.html#eq-duhamel">Reconstruction integral</a> · <a href="lean.html#SingleStar">Complete statement</a> · <a href="#simulator">Try the solver</a></p></details>
+    </div>
+    <aside class="limits"><h3>What finite data leave open</h3><p>Across a common outer layer of depth <i>d</i>, the sensitivity to an interior difference falls like exp(−2ν<i>d</i>) up to a bounded factor. The uniqueness theorem assumes exact infinite data. It gives no stability guarantee for noisy or finite observations. <a href="letter.html#sec-close">Read Section IX</a></p></aside>
+  </section>
+  <footer class="row"><div>Jan Vorel · Paper 5</div><div><a href="letter.html">Annotated paper</a> · <a href="lean.html">Lean proofs</a> · <a href="#content">Back to top ↑</a></div></footer>
+</main>
+</body></html>

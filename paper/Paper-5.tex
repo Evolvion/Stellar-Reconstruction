@@ -1,0 +1,696 @@
+\documentclass[aps,prd,twocolumn,floatfix,10pt,superscriptaddress,longbibliography,nofootinbib]{revtex4-2}
+\usepackage{amsmath,graphicx,booktabs,xcolor}
+\definecolor{ink}{HTML}{155571}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Jan Vorel},pdftitle={Recovering a Relativistic Star from Its Tidal Love Numbers}}
+\urlstyle{same}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\B}{\mathrm{BH}}
+\newcommand{\Kl}{K_\ell^{\mathrm{el}}}
+\newcommand{\Dl}{D_\ell}
+\newcommand{\bh}{\bar h}
+\newcommand{\bv}{\bar v}
+\newcommand{\whP}{\widehat P_{\ell 2}}
+\newcommand{\whQ}{\widehat Q_{\ell 2}}
+\DeclareMathOperator{\arcosh}{arcosh}
+
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{10}{10}{7}{7}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\claimname}[3]{\par\smallskip\refstepcounter{#1}\noindent\emph{#2 \csname the#1\endcsname\ (#3).}\enspace\ignorespaces}
+\newcounter{thm}
+\newcounter{lem}
+\newcounter{prp}
+\newcounter{crl}
+\newenvironment{theorem}[1][]{\claimname{thm}{Theorem}{#1}}{\par\smallskip}
+\newenvironment{lemma}[1][]{\claimname{lem}{Lemma}{#1}}{\par\smallskip}
+\newenvironment{prop}[1][]{\claimname{prp}{Proposition}{#1}}{\par\smallskip}
+\newenvironment{cor}[1][]{\claimname{crl}{Corollary}{#1}}{\par\smallskip}
+\newenvironment{argument}[1][Proof]{\par\noindent\emph{#1.}\enspace\ignorespaces}{\par\smallskip}
+\begin{document}
+\title{Recovering a Relativistic Star from Its Tidal Love Numbers}
+\author{Jan Vorel}
+\email{jan.vorel@evolvion.com}
+\noaffiliation
+\date{27 December 2026}
+\begin{abstract}
+Can the static tides of one star determine its interior? We prove uniqueness for regular spherical perfect fluids of known mass in four-dimensional general relativity with zero or negative cosmological constant. Exact electric responses at multipoles in any set $\E$ with $\sum_{\ell\in\E}1/\ell=\infty$ suffice. This includes the even multipoles alone. At a sphere in the common vacuum exterior, the data sample the Weyl function of a positive string. Once the string is known, one inhomogeneous linear equation and quadratures recover the metric, pressure and energy density, including equilibrium density jumps. The proof requires no prior radius. Independently, the exponential rate of the large-order response gives the radius and its prefactor detects the order of vanishing of the surface density. In global anti-de Sitter space we prove strict ordering of the stellar and black-hole polar slopes at every positive mass and every $\ell\ge2$.
+
+\end{abstract}
+\maketitle
+
+\section{One star, many multipoles}\label{sec:intro}
+
+A mass and a quadrupolar deformability constrain a star without specifying how its mass is distributed. What information would be available if the same star could be probed at every angular scale? The usual inverse stellar structure problem varies the central pressure and samples a family of stars~\cite{Lindblom,LI}. Here the equilibrium is fixed. The parameter that varies is the angular eigenvalue
+\begin{equation}
+ \lambda_\ell=(\ell-1)(\ell+2),\qquad \nu_\ell=\sqrt{\lambda_\ell}.
+ \label{eq:lambda}
+\end{equation}
+It enters a positive one-dimensional equation linearly. This observation lets us separate the recovery of a radial coefficient from the recovery of the physical geometry.
+
+We use $G=c=1$ and fix $a=-\Lambda/3\ge0$. For $a>0$ put $L=a^{-1/2}$. The areal radius is $r$, the lapse is $N$, and the energy density and pressure are $\ep$ and $p$. We write
+\begin{equation}
+ \begin{aligned}
+ g&=-N^2\dd\tau^2+h^{-2}\dd r^2+r^2\dd\Omega^2,\\
+ h^2&=1-2m/r+ar^2 .
+ \end{aligned}
+ \label{eq:metric}
+\end{equation}
+Time is normalized by $N=h$ in the exterior, where $m=M$. This fixes the global AdS boundary clock as well as the asymptotically flat clock.
+
+\emph{Class of stars.} We take a regular center, $N,h>0$ throughout, finite central values with $p_c>0$, $\ep\ge0$, and $p>0$ up to its first zero at finite $R$. The exterior is vacuum. We assume bounded, piecewise smooth phases with absolutely continuous density up to each endpoint, finitely many equilibrium density steps and no surface stress layers. We allow a step to vacuum at $R$. At the center $\ep=\ep_c+O(r^2)$ and $\ep_r=O(r)$. We use static electric tides with the equilibrium matching law. Density monotonicity and radial mode stability are unnecessary.
+
+\emph{Data.} For $a=0$ we use the mass-normalized coefficient $\Kl=k_\ell(R/M)^{2\ell+1}$, defined by the exterior amplitude ratio in \eqref{eq:flatdata}. For $a>0$ we use the dimensionless slope $u_\ell$ in \eqref{eq:adsdata}. Section~\ref{sec:transfer} fixes both conventions. Write $d_\ell$ for the appropriate datum.
+
+\begin{theorem}[Single-star uniqueness and reconstruction]\label{thm:main}
+Fix $a\ge0$ and $M>0$. Suppose two stars in this class have the same $d_\ell$ for every $\ell$ in a subset $\E\subset\{2,3,\ldots\}$ satisfying
+\begin{equation}
+                  \sum_{\ell\in\E}\frac1\ell=\infty .
+ \label{eq:muntz}
+\end{equation}
+Then their radii, mass functions, lapse functions and pressures coincide in areal radius. Their densities agree almost everywhere, including equality of the one-sided traces at each phase boundary.
+
+At any common exterior sphere the data determine a unique string density $f(\xi)$. Put $t=\int_0^\xi\sqrt{f(u)}\,\dd u$. The physical geometry follows from
+\begin{equation}
+ \boxed{\quad B_{tt}-B=2\sqrt{f(\xi(t))},\qquad B=\frac{1}{rN}.\quad}
+ \label{eq:main}
+\end{equation}
+The initial data are vacuum quantities. Equations~\eqref{eq:duhamel}--\eqref{eq:read} give the reconstruction.
+\end{theorem}
+
+For example, one can discard every odd multipole and any finite number of even ones. The statement concerns exact infinite data. It gives the density along the pressures realized by the star, with both limiting densities at a phase transition. It leaves the equation of state above the central pressure undetermined.
+
+The proof occupies Secs.~\ref{sec:reduction}--\ref{sec:recovery}. Its starting sphere can be chosen after two candidate stars have been specified. This removes any need for a surface asymptotic in the uniqueness argument. We then compare with a black hole at fixed mass in Sec.~\ref{sec:comparison}. Sections~\ref{sec:edge} and~\ref{sec:radius} give explicit radius formulas and the leading surface coefficients, allowing the starting sphere to be chosen from the data.
+
+\emph{Relation to previous work.} The forward tidal equations and their exterior normalizations are well established~\cite{Hinderer,DN,FFR}. In Newtonian theory Yip and Leung~\cite{YL} divide the perturbed potential by the enclosed mass to remove a density derivative. In relativity a related change of variable gives a continuous tidal slope useful for comparison~\cite{Gravity,Bounds}. We derive the needed equations below. The inverse argument uses the classical correspondence for strings~\cite{KM,EKT}. The divergent reciprocal sum has a precedent in fixed-energy inverse scattering~\cite{Ramm}, and exponential localization in a radial inverse problem appears in the Steklov setting~\cite{DKN}. The additional question here is whether the radial coefficient determines all the functions of an Einstein fluid in its physical radius. Equation~\eqref{eq:main} answers this question.
+
+\section{The tidal equation across fluid interfaces}\label{sec:reduction}
+
+\subsection{Two radial variables}
+
+Let $s$ increase outwards and set
+\begin{equation}
+ \begin{gathered}
+ \dd s=\frac{N}{h}\dd r,\quad \rho=rN,\quad \D=rh\,\partial_r=\rho\,\partial_s,\\
+ v=\D\log N,\quad A=h+v,\quad w=v/\rho .
+ \end{gathered}
+ \label{eq:variables}
+\end{equation}
+Thus $\rho_s=A$ and $w=(\log N)_s$. Write $d=ar^2$, $E=4\pi r^2\ep$, $P=4\pi r^2p$. Hydrostatic equilibrium gives
+\begin{align}
+ m_r&=E,\quad v=\frac{m/r+P+d}{h},\quad \D p=-(\ep+p)v, \label{eq:tov}\\
+ \D h&=hv-E-P,\qquad \D v=E+3P+3d-Av, \nonumber\\
+ \D A&=A^2-1-2v^2 .\label{eq:A}
+\end{align}
+In particular
+\begin{equation}
+ A^2-1=v^2+2P+3d .
+ \label{eq:constraint}
+\end{equation}
+The cancellation of $E$ in $\D A$ will allow us to recover the geometry before differentiating the enclosed mass.
+
+\subsection{Removing the density derivative}
+
+Fix $\ell\ge2$ and abbreviate $\lambda=\lambda_\ell$, $\nu=\nu_\ell$. Let $H$ be the static even-parity metric amplitude in Regge--Wheeler gauge, with the angular harmonic suppressed. On a smooth phase the radial equation is
+\begin{equation}
+ \begin{aligned}
+ \D^2 H+A\D H+{}&\big[5E+9P+6d+\ep_p(E+P)\\
+ &\quad -4v^2-\ell(\ell+1)\big]H=0 .
+ \end{aligned}
+ \label{eq:H}
+\end{equation}
+Here $\ep_p=\dd\ep/\dd p$ on the pressure profile. To obtain \eqref{eq:H} from the $\Lambda=0$ fluid equation~\cite{DN}, move the cosmological term to the matter side of Einstein's equation. The effective variables are
+\[
+ m_{\rm e}=m-ar^3/2,\quad
+ \ep_{\rm e}=\ep-3a/(8\pi),\quad p_{\rm e}=p+3a/(8\pi).
+\]
+Their sum $\ep_{\rm e}+p_{\rm e}$ and the pressure derivative of density are unchanged. In vacuum set the product $\ep_p(E+P)$ to zero. This also gives the Schwarzschild--AdS polar equation of Ref.~\cite{FFR}.
+
+The coefficient function $w$ solves \eqref{eq:H} with $\ell(\ell+1)$ replaced by $2$. Indeed, for $F=E+3P+3d$,
+\[
+ \D F=2hF-(\ep_p+3)(E+P)v,\qquad
+ \rho\,\D w=F-2Av .
+\]
+Differentiating the second identity and using \eqref{eq:A} gives the assertion. This is an algebraic use of the dipole equation. It requires no measured dipole. Dividing $H$ by $w$ now gives
+\begin{equation}
+ X=H/w,\qquad \Pi=v^2 X_s,\qquad
+ \boxed{\quad \Pi_s=\lambda w^2 X .\quad}
+ \label{eq:positive}
+\end{equation}
+
+Write $[\,\cdot\,]$ for the outer trace minus the inner trace. At a density step the equilibrium matching law~\cite{TK,AV}, with the same effective variables, is
+\begin{equation}
+ [H]=0,\qquad [rH_r]=\frac{[E]}{hv}H .
+ \label{eq:step}
+\end{equation}
+In particular $hv=m/r+P+d$ includes the pressure at an internal interface. The quantities $h,N,v,\rho$ are continuous. Equation~\eqref{eq:A} gives $[\D v]=[E]$, hence $[rw_r]=[E]w/(hv)$. Subtracting in the derivative of $H/w$ proves
+\begin{equation}
+                   [X]=[\Pi]=0 .
+ \label{eq:continuity}
+\end{equation}
+The same calculation applies at the surface. No point mass is inserted in the radial equation.
+
+The regular solution has $H\sim c r^\ell$ with $c>0$. Near the center $v\sim\gamma r^2$ with $\gamma=4\pi(\ep_c/3+p_c)+a>0$, so $X$ is a positive multiple of $r^{\ell-1}$ to leading order and $\Pi$ starts positive. By \eqref{eq:positive} both remain positive. Define
+\begin{equation}
+ \begin{gathered}
+ y=\D\log X,\qquad T=\rho\,\Pi/X=v^2y,\\
+ K=3A-\frac{2(E+3P+3d)}{v}.
+ \end{gathered}
+ \label{eq:y}
+\end{equation}
+The two equivalent slope equations are
+\begin{equation}
+ \D y=\lambda+Ky-y^2,\qquad
+ \D T=\lambda v^2+AT-T^2/v^2 .
+ \label{eq:slopes}
+\end{equation}
+The second equation has continuous coefficients through a density jump.
+
+\section{Moving the data to a common sphere}\label{sec:transfer}
+
+Choose $r_b$ outside the star. In a uniqueness proof take $r_b>\max(R_1,R_2)$. The known exterior has
+\[
+ \begin{gathered}
+ N=h=\sqrt{1-2M/r+ar^2},\qquad \rho=rh,\\
+ v=\frac{M/r+ar^2}{h},\qquad \dd s=\dd r .
+ \end{gathered}
+\]
+Our goal in either asymptotic geometry is the number $\Pi_b/X_b=T_\ell(r_b)/\rho_b$.
+
+\subsection{Asymptotically flat data}
+
+Set $x=r/M-1$. Use real associated Legendre functions of order two on $x>1$, normalized by $\whP(x)\sim x^\ell$ and $\whQ(x)\sim x^{-\ell-1}$ at infinity. In the conventions of Eqs.~(36) and (45)--(47) of Ref.~\cite{DN},
+\begin{equation}
+ \begin{gathered}
+ H=a_P\whP+a_Q\whQ,\\
+ \Kl=\frac{a_Q}{2a_P}=k_\ell(R/M)^{2\ell+1}
+       =\frac{(2\ell-1)!!}{2}\,\Lambda_\ell .
+ \end{gathered}
+ \label{eq:flatdata}
+\end{equation}
+Here $\Lambda_\ell$ is the usual dimensionless tidal deformability. In particular $\Kl$ is defined by a vacuum amplitude ratio using $M$ alone as the length scale. The positive increasing $X$ cannot be a pure decaying mode. Since $w=M/[r(r-2M)]$, the transfer is
+\begin{equation}
+ \frac{T_\ell(r_b)}{\rho_b}
+ =v_b^2\left.\partial_r\log
+       \frac{\whP(x)+2\Kl\whQ(x)}{w(r)}\right|_{r_b}.
+ \label{eq:flattransfer}
+\end{equation}
+
+\subsection{Global anti-de Sitter data}
+
+We use the polar slope in the convention
+\begin{equation}
+ \begin{gathered}
+ X=X_\infty\big(1-u_\ell L/r+O(r^{-2})\big),\\
+ u_\ell=L\Pi_\infty/X_\infty=\lim_{r\to\infty}y(r) .
+ \end{gathered}
+ \label{eq:adsdata}
+\end{equation}
+Indeed $v^2\sim r^2/L^2$, $\rho\sim r^2/L$, and the matrix of the exterior system
+\begin{equation}
+ \partial_r\binom{X}{\Pi}=
+ \begin{pmatrix}0&v^{-2}\\ \lambda v^2/\rho^2&0\end{pmatrix}
+ \binom{X}{\Pi}
+ \label{eq:exterior}
+\end{equation}
+is integrable at infinity. The two positive increasing components have finite positive limits. If $H=C_-/r+C_+/r^2+O(r^{-3})$, then $w=1/r+O(r^{-3})$, so $u_\ell=-C_+/(LC_-)$. Thus $k_\ell^{\rm polar}=-1/u_\ell$ in the convention of Ref.~\cite{FFR}.
+
+Let $\Phi=\Phi(r_b,\infty)$ carry solutions of \eqref{eq:exterior} from infinity to $r_b$. Its determinant is one because the matrix has zero trace. The transfer is
+\begin{equation}
+ \frac{T_\ell(r_b)}{\rho_b}
+ =\frac{\Phi_{21}+(u_\ell/L)\Phi_{22}}
+        {\Phi_{11}+(u_\ell/L)\Phi_{12}} .
+ \label{eq:adstransfer}
+\end{equation}
+The denominator is $X_b/X_\infty>0$. Thus in either case equal data at a given degree give equal logarithmic slopes at the same physical sphere.
+
+\section{From discrete samples to a string}\label{sec:string}
+
+\subsection{The center selects the Weyl solution}
+
+Starting at $r_b$, define an inward coordinate by
+\begin{equation}
+ \xi(r)=\int_r^{r_b}\frac{N(u)}{h(u)v(u)^2}\,\dd u,\qquad
+ f(\xi)=\frac{v^4}{\rho^2}.
+ \label{eq:xi}
+\end{equation}
+Then $X_\xi=-\Pi$. By \eqref{eq:positive} and \eqref{eq:continuity},
+\begin{equation}
+ X_{\xi\xi}=\lambda fX,\qquad
+ -\frac{X_\xi(0)}{X(0)}=\frac{T_\ell(r_b)}{\rho_b}.
+ \label{eq:string}
+\end{equation}
+The measure of this string is $f(\xi)\,\dd\xi$. It has a positive continuous density on finite intervals, also at the image of a phase boundary. Writing $N_c=N(0)$ in the original radius, as $r\downarrow0$ we have
+\begin{equation}
+ \xi\sim \frac{N_c}{3\gamma^2 r^3},\quad
+ f(\xi)\sim\frac1{9\xi^2},\quad
+ X\sim c_1\xi^{-(\ell-1)/3}
+ .
+ \label{eq:center}
+\end{equation}
+Reduction of order gives a second solution proportional at leading order to $\xi^{(\ell+2)/3}$. Only the regular branch lies in $L^2(f\,\dd\xi)$ near infinity. Equivalently, at zero spectral parameter the solution $\xi$ is not square integrable, so this endpoint is limit-point. The normalized physical solution $X/X_b$ is positive and decreasing to zero.
+
+\subsection{Why even degrees suffice}
+
+Use the Dirichlet convention of Eckhardt, Kostenko and Teschl~\cite{EKT}. For $-Y_{\xi\xi}=z fY$, the Weyl solution satisfies $m_D(z)=Y_\xi(0)/Y(0)$. Thus the positive string response of Kwa\'snicki and Mucha~\cite{KM} is
+\begin{equation}
+ \psi(\lambda)=-m_D(-\lambda),\qquad
+ \psi(\lambda_\ell)=T_\ell(r_b)/\rho_b .
+ \label{eq:convention}
+\end{equation}
+We measure lengths in a fixed common unit when applying the spectral correspondence.
+
+\begin{lemma}[Discrete determination]\label{lem:discrete}
+The values in \eqref{eq:convention} on the set \eqref{eq:muntz} determine $f$ uniquely.
+\end{lemma}
+\begin{argument}
+Equation (5.9) of Ref.~\cite{EKT} gives a Herglotz function $\mathcal{W}$ on the upper half-plane with
+\[
+ z\mathcal{W}(z)=m_D(z^2),\qquad
+ \mathcal{W}(i\nu_\ell)=\frac{iT_\ell(r_b)}{\nu_\ell\rho_b}.
+\]
+For each of two candidates the Cayley transform $(\mathcal{W}-i)/(\mathcal{W}+i)$ is bounded and holomorphic. The difference vanishes at $i\nu_\ell$, $\ell\in\E$. Under $z\mapsto(z-i)/(z+i)$ these points become $(\nu_\ell-1)/(\nu_\ell+1)$ in the unit disk. Jensen's formula forces the sum of their distances from the unit circle to be finite for a nonzero bounded holomorphic difference. Equivalently one needs the half-plane Blaschke condition, whereas here
+\[
+ \sum_{\ell\in\E}\frac{\nu_\ell}{1+\nu_\ell^2}=\infty
+\]
+since $\nu_\ell\sim\ell$. The transforms therefore agree identically, and so do the responses $\psi$ on $(0,\infty)$. The one-to-one string correspondence (Theorem~3.1 of Ref.~\cite{KM}) identifies the densities almost everywhere, hence everywhere by continuity.
+\end{argument}
+
+The lemma uses the entire infinite sample set. It does not assert a stable analytic continuation from finitely many noisy measurements.
+
+\section{The linear reconstruction}\label{sec:recovery}
+
+\begin{argument}[Proof of Theorem~\ref{thm:main}]
+The transfers in Sec.~\ref{sec:transfer} and Lemma~\ref{lem:discrete} give a common $f$ beginning at the same $r_b$. Define
+\begin{equation}
+ t(\xi)=\int_0^\xi\sqrt{f(u)}\,\dd u,\qquad
+ b(t)=\sqrt{f(\xi(t))}.
+ \label{eq:depth}
+\end{equation}
+This coordinate is strictly increasing with range $[0,\infty)$ by \eqref{eq:center}. Its geometric meaning follows without solving for $r$,
+\begin{equation}
+ \dd t=-\frac{\dd s}{\rho}=-\frac{\dd r}{rh},\qquad
+ \partial_t=-\D,\qquad b=\frac{v^2}{\rho}.
+ \label{eq:optical}
+\end{equation}
+In particular it is the logarithmic radial distance in isotropic radius. Since $\rho_t=-A\rho$, the reciprocal $B=1/\rho$ satisfies $B_t=AB$. Differentiating once and using \eqref{eq:A} cancels the Riccati term,
+\[
+ B_{tt}=(A_t+A^2)B=(1+2v^2)B=B+2b .
+\]
+All dependence on the cosmological constant has dropped out of the differential equation. The vacuum fixes $B_0=1/(r_b h_b)$ and $B'_0=A_bB_0$. Thus
+\begin{equation}
+ \begin{aligned}
+ B(t)={}&B_0\cosh t+B'_0\sinh t\\
+        &+2\int_0^t\sinh(t-u)b(u)\,\dd u .
+ \end{aligned}
+ \label{eq:duhamel}
+\end{equation}
+Equivalently the last term is $2\int_0^{\xi(t)}\sinh(t-t(x))\,\dd\mu(x)$, where $\dd\mu=f\,\dd\xi$. The remaining steps are
+\begin{align}
+ A&=B_t/B,\qquad v=\sqrt{b/B},\qquad h=A-v,\label{eq:recover}\\
+ r(t)&=r_b\exp\left(-\int_0^t h(u)\,\dd u\right),\quad N=1/(rB),\nonumber\\
+ m&=\tfrac r2(1+ar^2-h^2),\qquad 4\pi r^2\ep=\frac{\dd m}{\dd r},\nonumber\\
+ 4\pi r^2p&=\tfrac12(A^2-v^2-1-3ar^2).\label{eq:read}
+\end{align}
+The positive square root is fixed by hydrostatic equilibrium. For data from a star, $h>0$ makes $r(t)$ strictly decreasing, so these are functions of the same areal radius for both candidates. The outer endpoint of $\{r:p(r)>0\}$ gives $R$. One-sided differentiation at phase boundaries fixes the density traces. The regular center is recovered by limits. This proves all assertions.
+\end{argument}
+
+\emph{What a jump looks like.} On compact $t$-intervals $b$ is Lipschitz and $B$ has a Lipschitz second derivative. Since $b_t=Kb$, a jump in density gives
+\begin{equation}
+ [b_t]=-\frac{8\pi r^2v}{\rho}[\ep] .
+ \label{eq:kink}
+\end{equation}
+The bracket still means outer minus inner, although $t$ increases inward. The jump is visible as a change of slope of the recovered coefficient. A single value assigned to $\ep$ at the interface has no physical effect here.
+
+\emph{Scope of the inverse.} Only the step \eqref{eq:duhamel} is linear in $b$. The analytic and inverse spectral steps determine a unique string for data known to arise from a star. Arbitrary sequences need not give a physical fluid. The common-sphere argument establishes injectivity without an a priori radius bound. The results below give a separate way to locate the surface directly from large degrees.
+
+\section{Comparison with a black hole at every mass}\label{sec:comparison}
+
+The inverse proof compared two hypothetical stars with equal data. We now compare a star with a specified vacuum solution. For the same $M$ and $a$, let the subscript $\B$ denote the regular horizon branch, and let $\star$ denote the regular stellar branch.
+
+\begin{theorem}[Strict ordering]\label{thm:order}
+For each star of the stated class, every $\ell\ge2$ and every common vacuum sphere $r\ge R$ of finite radius,
+\begin{equation}
+                 0<T_\star(r)<T_{\B}(r).
+ \label{eq:finite}
+\end{equation}
+For $a>0$ this gives $0<u_\ell^\star<u_\ell^{\B}$ at infinity. For $a=0$ it gives $\Kl>0$, whereas the regular Schwarzschild black hole has $\Kl=0$. There is no restriction on $M/L$ in the AdS case.
+\end{theorem}
+
+The difficulty is to compare at the stellar surface without prescribing the matter inside. We vary the mass of a trial vacuum solution as we move through the fluid. At each radius we match $A$ rather than the enclosed mass. We first need two signs for the dependence of the vacuum slope on mass.
+
+\subsection{The response of the vacuum solution to a mass variation}
+
+Use $\mu>0$ as trial mass, and in this subsection let $h,v,A$ be vacuum variables at $(r,\mu)$, so $h^2=1+d-2\mu/r$ and $hv=\mu/r+d$. Denote the horizon radius by $r_+(\mu)$ and set
+\[
+ \begin{gathered}
+ U(r,\mu)=T_{\B}(r,\mu),\qquad y=U/v^2,\\
+ q=y-\lambda/y,\qquad j=y+\lambda/y .
+ \end{gathered}
+\]
+Throughout the exterior $X,\Pi>0$ on the regular branch. Indeed, $X$ vanishes quadratically at $r_+$ with a positive leading coefficient, and \eqref{eq:positive} propagates both signs. The quadratic zero follows from $H\sim c(r-r_+)$ and $1/w\sim 2(r-r_+)$, or from the indicial roots $0,2$ of the vacuum equation for $X$.
+
+\begin{lemma}[Vacuum signs]\label{lem:signs}
+On $r>r_+(\mu)$ define
+\begin{equation}
+ Q=r h^2\partial_\mu\log\frac{U}{rh},\qquad
+ Z=vQ-q+h .
+ \label{eq:QZ}
+\end{equation}
+Then $Q>1$, $Z\ge0$ and $y\ge\ell-1$.
+\end{lemma}
+
+\begin{argument}
+Write $\mathcal M=rh^2\partial_\mu$, with $\D=rh\partial_r$ at fixed mass. The elementary identities are
+\[
+ \begin{gathered}
+ \mathcal M h=-h,\quad \mathcal M v=A,\\
+ [\D,\mathcal M]=(h+2v)\mathcal M+\D,\quad
+ \D\log U=A-q .
+ \end{gathered}
+\]
+In particular $\mathcal M\log U=Q-1$ and $\mathcal M q=j(Q-1-2A/v)$. Commuting the derivatives in \eqref{eq:QZ} and using $\D v=3d-Av$ gives
+\begin{align}
+ \D(Q-1)&=(A-j)(Q-1)+v+Z+2Aj/v,\label{eq:co1}\\
+ \D Z&=(v-j)Z+3d\,(Q+2j/v).\label{eq:co2}
+\end{align}
+For the second identity use $\D q=j(3A-6d/v-q)$.
+
+Here the initial endpoint is singular. Near the simple horizon, the larger-root Frobenius solution is $(r-r_+)^2$ times a nonvanishing analytic factor, smooth in $\mu$ locally for $\mu>0$. This follows also by recursion, with nonzero indicial divisors $n(n+2)$ for $n\ge1$. Since $h^2$ has a simple zero, $y=4v+O(h)$ and $U=4v^3(1+O(h^2))$. The error factor in the last expression is smooth in $(h^2,\mu)$ up to $h=0$. Hence $Q=4+O(h^2)$ and $Z=O(h)$. In particular $v-j<0$ near the horizon.
+
+While $Q>1$, the forcing in \eqref{eq:co2} is nonnegative. Starting its integrating-factor formula just outside the horizon and taking the starting point to $r_+$ gives $Z\ge0$, since the initial contribution tends to zero. Equation~\eqref{eq:co1} then excludes a first zero of $Q-1$. Finally $K=3A-6d/v\ge3(v-h)\ge-3$, since $d/v\le h$ and $h-v=(1-3\mu/r)/h\le1$. The last bound follows from $h\ge1$ or, when $h<1$, from $h-v\le h$. At $y=\ell-1$ the right side of \eqref{eq:slopes} is nonnegative. Scalar comparison from the divergent horizon value proves the last assertion.
+\end{argument}
+
+\subsection{Following a vacuum mass through the star}
+
+\begin{argument}[Proof of Theorem~\ref{thm:order}]
+Use bars for the stellar quantities $\bh,\bv$ and keep $h,v$ for the trial vacuum. Choose $\mu(r)$ by
+\begin{equation}
+ \begin{gathered}
+ A_{\rm vac}(r,\mu)=A_\star(r)=A,\\
+ v^2=\bv^2+2P,\qquad H_0:=\bh-h=v-\bv .
+ \end{gathered}
+ \label{eq:matchA}
+\end{equation}
+The second equality follows from \eqref{eq:constraint}. At fixed $r$, $\partial_\mu A=v/(rh^2)>0$ for positive vacuum mass and $A$ diverges at the horizon. At $\mu=m(r)$ the vacuum value of $A$ is below the fluid value by $P/\bh$. Thus there is a unique matching mass, $\mu>m(r)$ inside and $\mu(R)=M$. In the interior $0<H_0<v$.
+
+Consider $U(r,\mu(r))-T_\star(r)$. It is positive near the center, since $U\ge(\ell-1)v^2\ge 2(\ell-1)P$ is bounded below by a positive multiple of $r^2$, whereas $T_\star=O(r^4)$. We compute the difference of the two rates at a common trial value $T_\star=U$. Define
+\begin{equation}
+ \begin{aligned}
+ F(x)&=A^2-1-2x^2,\\
+ G(x)&=\lambda x^2+AU-U^2/x^2,\\
+ C&=\frac{U_\mu}{A_\mu}=\frac{U}{v}(Q-1)>0 .
+ \end{aligned}
+ \label{eq:FG}
+\end{equation}
+Put $D=r\,\dd/\dd r$. Differentiating \eqref{eq:matchA} gives $A_\mu D\mu=F(\bv)/\bh-F(v)/h$. Hence the excess of the vacuum rate is
+\begin{equation}
+ \begin{aligned}\mathcal R&= D[U(r,\mu(r))]-G(\bv)/\bh\\
+ &=\frac{G(v)-CF(v)}{h}-\frac{G(\bv)-CF(\bv)}{\bh}\\
+ &=\frac{H_0}{h\bh}\,\mathcal P .\end{aligned}
+ \label{eq:residual}
+\end{equation}
+The factorization follows by subtracting the squares and the inverse squares. Explicitly,
+\begin{align}
+ \mathcal P={}&\lambda(A^2-h\bh)+AU+C(A^2+1-2h\bh)\nonumber\\
+ &+\frac{U^2}{v^2}\left(\frac{h(v+\bv)}{\bv^2}-1\right).
+ \label{eq:poly}
+\end{align}
+To see its sign, put $\bh=h$ and $\bv=v$ in the right side alone and call the result $\mathcal P_0$. Substituting $U=v^2y$ gives
+\begin{equation}
+ \frac{\mathcal P_0}{vy}
+ =vZ+2hj+(2hv+1-h^2)(Q-1).
+ \label{eq:vacpos}
+\end{equation}
+The final term in \eqref{eq:poly} increases as $\bv$ decreases. The other terms lose exactly $hH_0(\lambda+2C)$. It follows that
+\begin{equation}
+ \begin{aligned}\frac{\mathcal P}{vy}&\ge
+ vZ+h\left(2j-\frac{\lambda H_0}{vy}\right)\\
+ &\quad +(2hv+1-h^2-2hH_0)(Q-1)>0 .\end{aligned}
+ \label{eq:strict}
+\end{equation}
+Indeed $H_0<v$, and the last coefficient is
+$2hv+1-\bh^2+H_0^2\ge 2\mu/r+d>0$ because $\bh^2\le1+d$. Lemma~\ref{lem:signs} supplies the other signs.
+
+For clarity, strictness survives the surface where $H_0$ vanishes. The actual gap $\Delta=U-T_\star$ solves
+\[
+ D\Delta=\mathcal R+
+   \frac{1}{\bh}\left(A-\frac{U+T_\star}{\bv^2}\right)\Delta .
+\]
+On every closed interval away from the center the coefficient is bounded. An integrating factor starting in the region of strict positivity gives $\Delta(R)>0$. The argument passes through all interfaces by continuity of $A$ and $T$.
+
+Outside $R$ the masses coincide. The determinant
+$\Pi_{\B}X_\star-\Pi_\star X_{\B}$ is positive at $R$ and constant by \eqref{eq:positive}. This proves \eqref{eq:finite} and, by the finite positive limits in \eqref{eq:adsdata}, the strict AdS inequality. In flat space the regular horizon solution is $\whP$ and hence has zero decaying amplitude. The solution $X_Q=\whQ/w$ is positive with negative derivative at large $r$ and retains these signs inwards by \eqref{eq:positive}. The growing amplitude $a_P$ of the star is positive, and the determinant inequality forces $a_Q>0$.
+\end{argument}
+
+\section{What large multipoles measure at the surface}\label{sec:edge}
+
+Fix a star and compare it with the mass-$M$ black hole. Introduce a depth $z$ measured inwards from the stellar surface on each geometry separately,
+\begin{equation}
+ z_i(r)=\int_r^R\frac{\dd u}{u h_i(u)},\qquad i=\star,\B .
+ \label{eq:z}
+\end{equation}
+The two radii at the same positive depth generally differ. At $z=0$ they agree, as do $h$ and $v$. Define
+\begin{equation}
+ \delta_\ell=y_{\B}(0)-y_\star(0),\qquad
+ g(z)=\frac{4\pi r_\star(z)^2\ep_\star(z)}{v_\star(z)} .
+ \label{eq:delta}
+\end{equation}
+The arguments of $y$ in this section denote depth. We will need the exponential rate even when every derivative of the density at the surface vanishes.
+
+\begin{prop}[Surface estimate]\label{prop:laplace}
+For any sufficiently small fixed $b_0>0$ the gap satisfies
+\begin{equation}
+ \boxed{\quad
+ \delta_\ell=2\nu\int_0^{b_0} e^{-2\nu z}g(z)\,\dd z\,
+                    \big(1+O(\nu^{-1})\big) .\quad}
+ \label{eq:laplace}
+\end{equation}
+The constants may depend on the star and the chosen interval. In particular
+\begin{equation}
+                 \lim_{\ell\to\infty}\frac{\log\delta_\ell}{2\ell}=0 .
+ \label{eq:subexp}
+\end{equation}
+\end{prop}
+
+\begin{argument}
+Choose an inward interval $[0,b_1]$ in both geometries, ending strictly before the horizon and the center. Take $0<b_0<b_1$. On this interval $h,v$ are bounded away from zero and $K$ is bounded. We give the estimates explicitly since an additive error of order $\nu^{-1}$ in \eqref{eq:laplace} would obscure the signal of a very smooth edge.
+
+\emph{Uniform slope estimate.}
+On $[0,b_0]$ the positive slopes satisfy $y_i=\nu+O(1)$. Indeed in the outward direction \eqref{eq:slopes} is bounded above and below by the flows with $K=\pm C$, where $C\ge\sup|K_i|$. For $K=k$ constant, $Y=y-k/2$ satisfies $Y'=\nu^2+k^2/4-Y^2$ in outward depth. Start the lower flow at $y=0$ and take the upper initial value to $+\infty$ at $b_1$. The corresponding hyperbolic tangent and cotangent bounds give the assertion after distance $b_1-b_0$. The same bounds hold along any further common exterior of bounded $K$.
+
+In the inward coordinate the Riccati equation gives the exact identity
+\begin{equation}
+ 2(y_i-\nu)=K_i+(\log y_i)_z+(y_i-\nu)^2/y_i.
+ \label{eq:logid}
+\end{equation}
+Integrating over any subinterval of $[0,b_0]$ replaces $y_i-\nu$ by $K_i/2$ in the integral with error $O(\nu^{-1})$, uniformly in both endpoints.
+
+\emph{The matter contribution.}
+Put $J(z)=\int_0^z g(u)\,\dd u$. The background equations for $(r,h,v,p)$ in depth are
+\[
+ \begin{gathered}
+ r_z=-rh,\qquad h_z=-hv+E+P,\\
+ v_z=Av-E-3P-3d,\qquad p_z=v(\ep+p).
+ \end{gathered}
+\]
+The two initial states coincide. On this interval the vacuum equations with $E=\ep=0$ have locally Lipschitz right sides in the state. The additional fluid forcing is bounded by a constant times $g$. Subtraction and Gronwall's inequality bound the state differences by $O(J(z))$. Hence
+\begin{equation}
+ K_{\B}-K_\star=2g(z)+O(J(z)) .
+ \label{eq:Kgap}
+\end{equation}
+In particular the density enters directly, whereas the change of geometry has already been integrated once.
+
+\emph{Relative error.}
+Let $\delta=y_{\B}-y_\star$ and $I(z)=\int_0^z(y_{\B}+y_\star-K_{\B})\,\dd u$. Subtracting the two Riccati equations and integrating towards the surface yields
+\begin{equation}
+ \delta_\ell=e^{-I(b_0)}\delta(b_0)
+ +\int_0^{b_0}e^{-I(z)}(K_{\B}-K_\star)y_\star\,\dd z .
+ \label{eq:deltaint}
+\end{equation}
+By \eqref{eq:logid} and \eqref{eq:Kgap}, $I(z)=2\nu z+O(J(z))+O(\nu^{-1})$. Thus
+$e^{-I(z)}=e^{-2\nu z}(1+O(J(z))+O(\nu^{-1}))$.
+As $g$ is bounded and nonnegative,
+\[
+ \int_0^{b_0} e^{-2\nu z}J(z)\,\dd z
+ \le \frac{1}{2\nu}\int_0^{b_0} e^{-2\nu z}g(z)\,\dd z .
+\]
+This controls the errors from \eqref{eq:Kgap} and the exponential, including the term $gJ$. The factor $y_\star=\nu+O(1)$ has relative error $O(\nu^{-1})$.
+
+Finally $J(\eta)>0$ for every $\eta>0$ in the interval. Otherwise the equation for $p_z$ with $p(0)=0$ would give an open vacuum layer inside $R$. The main integral in \eqref{eq:laplace} is at least $2\nu e^{-2\nu\eta}J(\eta)$. Choosing $\eta<b_0$ absorbs the exponentially smaller endpoint term in \eqref{eq:deltaint}. This proves the relative estimate. The upper bound $\|g\|_\infty$ for the leading term and the lower bound for arbitrarily small $\eta$ imply \eqref{eq:subexp}.
+\end{argument}
+
+\begin{cor}[A finite-order density edge]\label{cor:power}
+If $\ep_\star(z)=c z^\beta+o(z^\beta)$ as $z\downarrow0$, with $c>0$ and $\beta\ge0$, then
+\begin{equation}
+ \begin{gathered}
+ \delta_\ell\sim\frac{\mathcal C_\beta}{(2\nu)^\beta},
+ \quad
+ \mathcal C_\beta=\frac{4\pi R^2 c}{v_R}\,\Gamma(1+\beta),\\
+ v_R=\frac{M/R+aR^2}{\sqrt{1-2M/R+aR^2}} .
+ \end{gathered}
+ \label{eq:edge}
+\end{equation}
+\end{cor}
+\begin{argument}
+Substitute $u=2\nu z$ in \eqref{eq:laplace} and use the defining integral of the gamma function. A fixed interval away from zero contributes exponentially little.
+\end{argument}
+
+For a density jump to vacuum, $\beta=0$ and the limiting slope difference is $4\pi R^2\ep_s/v_R$. If the edge law is written in enthalpy $\eta=\log(N_R/N)$, then $\eta=v_Rz+o(z)$. A coefficient $c_\eta$ in $\ep\sim c_\eta\eta^\beta$ therefore gives $c=c_\eta v_R^\beta$. The exponent is also unchanged in areal depth, since $R-r=Rh_R z+o(z)$.
+
+\section{Reading the radius at infinity}\label{sec:radius}
+
+The same surface quantity $\delta_\ell$ reaches the two asymptotic ends with different normalizations. In this section every limit holds along any unbounded sequence of degrees. The divergent sum \eqref{eq:muntz} is needed in our proof of full interior uniqueness only.
+
+\subsection{Global anti-de Sitter space}
+
+\begin{theorem}[AdS radius and prefactor]\label{thm:ads}
+Let $a=L^{-2}>0$, $\Dl=u_\ell^{\B}-u_\ell^\star$ and
+\begin{equation}
+ S_R=\int_R^\infty\frac{\dd r}{r\sqrt{1-2M/r+r^2/L^2}} .
+ \label{eq:SR}
+\end{equation}
+Then
+\begin{equation}
+ \boxed{\displaystyle \lim_{\ell\to\infty}
+           -\frac{\log\Dl}{2\ell}=S_R .}
+ \label{eq:adsradius}
+\end{equation}
+Under the hypothesis of Corollary~\ref{cor:power},
+\begin{equation}
+ \Dl\sim\mathcal C_\beta(2\nu)^{-\beta}e^{-2\nu S_R}.
+ \label{eq:adspower}
+\end{equation}
+\end{theorem}
+
+\begin{argument}
+The common exterior occupies $-S_R\le z\le0$. There $K=3A-6d/v$ is bounded, including at infinity where the leading terms cancel. The positive slopes satisfy the same uniform bounds as in Proposition~\ref{prop:laplace}. Since the forcing in \eqref{eq:deltaint} vanishes in vacuum, \eqref{eq:logid} gives
+\[
+ \begin{aligned}\Dl&=\delta_\ell\exp\left[-\int_{-S_R}^0(y_{\B}+y_\star-K)\,\dd z\right]\\
+ &=\delta_\ell\exp[-2\nu S_R+O(\nu^{-1})].\end{aligned}
+\]
+Now use \eqref{eq:subexp} and \eqref{eq:edge}. The derivative of $S_R$ with respect to the lower limit is $-1/(Rh_R)<0$, so the rate determines $R$ at known $M,L$.
+\end{argument}
+
+\subsection{Asymptotically flat space}
+
+\begin{theorem}[Flat radius and prefactor]\label{thm:flat}
+For $a=0$ set $\alpha_R=\arcosh(R/M-1)$ and $b_R=\alpha_R-\log 2$. Then
+\begin{equation}
+ \boxed{\displaystyle
+ \lim_{\ell\to\infty}\frac{\log\Kl}{2\ell}
+    =\arcosh(R/M-1)-\log 2 .}
+ \label{eq:flatradius}
+\end{equation}
+Under the hypothesis of Corollary~\ref{cor:power},
+\begin{equation}
+ \Kl\sim
+ \frac{\mathcal C_\beta}{4\nu(2\nu)^\beta}\,
+             \exp\big((2\ell+1)b_R\big).
+ \label{eq:flatpower}
+\end{equation}
+\end{theorem}
+
+\begin{argument}
+At the surface $R$, put $x_R=R/M-1$. Denote the slopes of $\whP/w$ and $\whQ/w$ there by $y_P$ and $y_Q$. The horizon branch has $y_P=y_{\B}$. Solving the two-mode matching condition with \eqref{eq:flatdata} gives the exact identity
+\begin{equation}
+ \Kl=\frac12\frac{\whP(x_R)}{\whQ(x_R)}
+               \frac{\delta_\ell}{y_\star-y_Q}.
+ \label{eq:ratio}
+\end{equation}
+Here $y_\star$ is evaluated at the surface, and continuity of the transformed slope already includes any surface density jump. By the uniform slope estimate $y_\star=\nu+O(1)$. On a fixed exterior interval $-y_Q$ is positive and solves the same Riccati comparison in the inward direction with $K$ replaced by $-K$. Hence $y_Q=-\nu+O(1)$ at $R$.
+
+For completeness the normalization at infinity affects even the exponential rate. Let $P_\ell,Q_\ell$ be the ordinary real Legendre solutions on $x>1$ with $P_\ell(1)=1$ and $Q_0(x)=\tfrac12\log((x+1)/(x-1))$. Their coefficients of $x^\ell,x^{-\ell-1}$ at infinity are
+\[
+ p_\ell=\frac{(2\ell)!}{2^\ell(\ell!)^2},\qquad
+ q_\ell=\frac{2^\ell(\ell!)^2}{(2\ell+1)!}.
+\]
+Applying $(x^2-1)\partial_x^2$ multiplies these coefficients by $\ell(\ell-1)$ and $(\ell+1)(\ell+2)$, respectively. At fixed $x=\cosh\alpha>1$ the large-degree Legendre estimates~\cite{DLMF} give
+\[
+ \frac{P_\ell(x)}{Q_\ell(x)}
+ =\frac{e^{(2\ell+1)\alpha}}{\pi}\big(1+O(\ell^{-1})\big).
+\]
+The ratio has the same asymptotic after the order-two operator acts on both functions. Indeed the Legendre equation replaces it by $\ell(\ell+1)-2x\partial_x$ acting on either function, and the logarithmic derivatives are $O(\ell)$ by the adjacent-degree recurrence. Stirling's formula now gives
+\begin{equation}
+ \begin{aligned}\frac{\whP(x_R)}{\whQ(x_R)}
+ &=\frac{(\ell+1)(\ell+2)q_\ell}{\ell(\ell-1)p_\ell}
+     \frac{e^{(2\ell+1)\alpha_R}}{\pi}\\
+ &\quad\times\big(1+O(\ell^{-1})\big)\\
+ &=e^{(2\ell+1)b_R}\big(1+O(\ell^{-1})\big).\end{aligned}
+ \label{eq:legendre}
+\end{equation}
+Equations~\eqref{eq:subexp}, \eqref{eq:edge} and \eqref{eq:ratio} prove both assertions.
+\end{argument}
+
+In particular $R=M[1+\cosh(b_R+\log 2)]$. Equivalently $e^{b_R}= (1+\sqrt{1-2C})^2/(4C)$ for $C=M/R$. The additional factor $1/(4\nu)$ in \eqref{eq:flatpower} comes from the two exterior modes and the factor of two in \eqref{eq:flatdata}. Omitting it shifts the inferred density exponent by one.
+
+\subsection{One geometric interpretation and a check}
+
+Let $r_{\rm iso}$ be an isotropic radial coordinate, so $\dd\log r_{\rm iso}=\dd r/(rh)$. For $a=0$ choose $r_{\rm iso}/r\to1$. Then
+\[
+  r_{\rm iso}(R)=\frac{R(1+h_R)^2}{4},\qquad
+  b_R=\log\frac{r_{\rm iso}(R)}{M}.
+\]
+In AdS, $r_{\rm iso}$ has a finite limiting value and
+\[
+  S_R=\log\frac{r_{\rm iso}(\infty)}{r_{\rm iso}(R)} .
+\]
+ Thus both rates measure the surface in precisely the coordinate that makes the geometric inverse linear.
+
+\newpage
+Consider a uniform sphere of radius $R=4M$ in the asymptotically flat case. The predicted values are $b_R\simeq1.069600$ and $\mathcal C_0=3h_R=3/\sqrt2$. Table~\ref{tab:check} checks the power of $\nu$ separately from the exponential rate.
+
+\begin{table}[bhp]
+\centering
+\small
+\begin{tabular}{@{}rcc@{}}
+ \toprule
+ $\ell$ & $\log\Kl/(2\ell)$ & $4\nu\Kl\,e^{-(2\ell+1)b_R}/(3h_R)$\\
+ \midrule
+ 35  & 1.025526 & 1.049256\\
+ 70  & 1.042487 & 1.024576\\
+ 140 & 1.053537 & 1.012276\\
+ 240 & 1.059100 & 1.007158\\
+ \midrule
+ Limit & 1.069600 & 1\\
+ \bottomrule
+\end{tabular}
+\caption{A check of the asymptotically flat surface law. With $\chi=r/R$, use
+ $h^2=1-\chi^2/2$, $v=\chi^2/[2(3h_R-h)]$ and $K=3(v-h)$ in \eqref{eq:slopes}.
+ Integrate $y$ in $\log\chi$ from $-4$ to $0$, starting at $\ell-1$, by fourth-order Runge--Kutta with $10\,000$ equal steps.
+ Match by \eqref{eq:ratio}, evaluating the ordinary Legendre recurrence at $x_R=3$ with 460 decimal digits to suppress cancellation in $Q_\ell$. Halving the step count leaves the displayed digits unchanged.}
+\label{tab:check}
+\end{table}
+
+\section{What the data determine}\label{sec:close}
+
+Three parts of the data play different roles. An unbounded subsequence determines the exponential rate and hence the radius. When the density has a leading power law, removing that exponential gives its exponent and coefficient. More precisely, define
+\[
+ F_\ell=
+ \begin{cases}
+ 4\nu\Kl e^{-(2\ell+1)b_R}, &a=0,\\
+ \Dl e^{2\nu S_R}, &a>0 .
+ \end{cases}
+\]
+Under the edge hypothesis,
+\[
+ \beta=-\lim_{\ell\to\infty}\frac{\log F_\ell}{\log(2\nu)},\qquad
+ \mathcal C_\beta=\lim_{\ell\to\infty}(2\nu)^\beta F_\ell .
+\]
+Finally, the sum condition \eqref{eq:muntz} gives the whole radial profile, including layers well below the surface.
+
+Across a common outer layer (vacuum or fluid) of fixed depth $b>0$, set $\Delta y=y_1-y_2$ and measure $z$ inwards from its outer edge. Subtracting \eqref{eq:slopes} gives
+\[
+ \Delta y(0)=\Delta y(b)\exp\!\left[-\int_0^b(y_1+y_2-K)\,\dd z\right].
+\]
+The slopes are continuous at density steps. On a layer away from the center, the uniform estimate in Sec.~\ref{sec:edge} makes this factor $e^{-2\nu b+O(1)}$. Thus exact uniqueness can coexist with poor sensitivity to a deep interface. Neither a finite set of observations nor a noisy sequence is covered by the inverse theorem. Extending the result to finite precision would require a stability analysis and a specified class of admissible interiors.
+
+\emph{Lean verification.} From the phase equations, jump law, regular center data and exterior modes, Lean~4 verifies both transfers, uniqueness and the linear reconstruction in Theorem~\ref{thm:main}. Its proof of Lemma~\ref{lem:discrete} uses finite Pick interpolation and Schwarz estimates to identify the response. For bounded stellar matter it also proves the inverse step directly. At equal optical depth a determinant of transfer columns is entire of exponential type and bounded on both axes. Phragm\'en--Lindel\"of and Liouville imply constancy. Its derivative at zero gives the difference of the string coordinates, hence they agree. Lean also verifies the surface estimate~\eqref{eq:laplace}, the radius and prefactor limits and existence of the regular horizon branch. The field equations, existence of stellar and normalized Legendre modes and mass differentiability in the comparison remain inputs. See \texttt{lean/} for details.
+
+\interlinepenalty=10000
+\bibliographystyle{apsrev4-2}
+\bibliography{refs}
+\end{document}

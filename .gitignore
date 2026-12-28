@@ -1,0 +1,12 @@
+.DS_Store
+.lake/
+.venv/
+__pycache__/
+*.pyc
+paper/*.aux
+paper/*.out
+paper/*.log
+paper/*.pdf
+paper/*.bbl
+paper/*.blg
+paper/*.xdv
