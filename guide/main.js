@@ -168,3 +168,15 @@
   for(const b of document.querySelectorAll('[data-l]')) b.onclick=()=>estimate(b.dataset.l);
   update(); estimate('35');
 })();
+
+/* Evolvion guide interface */
+;(() => {
+  if (typeof document === 'undefined' || !document.currentScript || document.getElementById('evg-assets')) return
+  const css = document.createElement('link'), js = document.createElement('script')
+  css.id = 'evg-assets'
+  css.rel = 'stylesheet'
+  css.href = 'guide/evolvion.css?v=8d55e62facca'
+  js.src = 'guide/evolvion.js?v=8d55e62facca'
+  document.head.append(css, js)
+})()
+/* End Evolvion guide interface */
